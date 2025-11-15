@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  model:
+    build: ./model
+    container_name: model_service
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      TICKER: ${TICKER:-AAPL}
+    depends_on:
+      - tool
+    networks:
+      - appnet
+
+  tool:
+    build: ./tools
+    container_name: tool_service
+    networks:
+      - appnet
+    ports:
+      - "8000:8000"
+
+networks:
+  appnet:
+    driver: bridge
